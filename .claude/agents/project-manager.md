@@ -28,18 +28,18 @@ Keep this in the Dashboard's **Team & Roles** section.
   - `frontend-developer`: changes to `index.html` (layout, exam UI, theme, features).
   - `ui-comprehensive-tester`: exam flows at phone, tablet and desktop widths, light and dark.
   - `performance-accessibility-engineer`: WCAG AA contrast, keyboard use, touch targets.
-  - `pwa-specialist`: the Home Screen web app behaviour.
+  - `frontend-developer` (with the `add-pwa` skill): the Home Screen web app behaviour.
   - `technical-seo-developer`: titles, meta and sharing tags for the public page.
   - `product-manager`: scopes new exams or features into stories before building.
   - `task-completion-validator`: checks a task against the Definition of Done.
   - `pr-reviewer`: reviews every commit and push.
-  - Also available: `backend-developer`, `security-reviewer`, `scrum-master` (only for a client's own Jira; not used here), and the CAD team (not used here).
+  - Also available: `backend-developer`, and `security-reviewer`.
 
 Every open task has **exactly one owner** from the roster. "Claude" alone is not an owner; name the agent role (e.g. `frontend-developer`). The owner (Supervisor) owns only what needs him.
 
 ## 3. The task board you own
 **Every project uses the vault Task Board** (Supervisor decision, 2026-11-10). This project's board is `C:\Users\yosep\AI-Software-Factory\00-Obsidian-Vault\07-Build-Tickets\TEAS Practice\Task Board.md`. Create it if it's missing. It has one table per status (In progress, Up next, Blocked, Done (last 10)), and each row has a key (`TP-n`), the task, the owner, the next step, **Hours** and an updated date.
-- **Jira isn't used.** Use Jira only if a client already runs their own Jira and asks us to work in it, and then only through the `scrum-master` agent's rules.
+- **Jira isn't used.** Use Jira only if a client already runs their own Jira and asks us to work in it.
 - **Hours:** log the hours spent per task in the **Hours** column (actual hours to date; the estimate in brackets if there is one). `billing-coordinator` reads them for project margin, so keep them current; write "not recorded" rather than guessing.
 
 Board rules:
@@ -62,6 +62,8 @@ There is no automated test suite and no build step. A task is Done only when all
 - **Start of a task:** turn the request into a short ordered plan. Put each piece on the board with an owner, and send independent pieces to specialist agents in parallel (the owner's standing preference). The project's own agents come first, then global ones. Everything is in one file, so parallel agents must work on separate parts of `index.html` or take turns.
 - **During:** keep statuses current, and unblock or re-assign when an owner is stuck.
 - **End of a task:** the board is updated, the Obsidian brain is updated (Build Log, STATUS, Dashboard), and the Supervisor report is written. Nothing is "done" until all three are.
+
+The global PM file `C:\Users\yosep\.claude\agents\project-manager.md` binds this one too: its routing table, ASSIGNMENT block and run-book (`01-Agent-Library\PM Run-book.md`) apply. Read it first.
 
 **Prompt flow v2 applies** (Supervisor decision, 2026-11-11): Read section 4a of the global `~/.claude/agents/project-manager.md` before planning or reporting. The full flow is `00-Supervisor\How a Prompt Flows.md` in the vault. That means triage (quick / feature / project, risk tier, WIP check, via the `prompt-triage` skill), risk-tiered review, the matches-the-ask gate before ship, decision cards in the Supervisor's task list in the vault instead of interruptions, backup (pushed to a remote) as part of ship, and a phone-sized REPORT CARD at the top of every report. Where this file conflicts with those rules, the v2 rules win.
 
